@@ -39,11 +39,30 @@ void circle(float cx, float cy, float rad, float r, float g, float b)
 
 }
 
+/* Sun and clouds */
+void drawSky()
+{
+    circle(34.41, 38.1, 2.51, 0.9, 0.82, 0.5);
+    circle(-11.45, 35.6, 1.29, 0.91, 0.93, 0.95);
+    circle(-10.11, 36.71, 1.18, 0.91, 0.93, 0.95);
+    circle(-8.33, 35.9, 1.15, 0.91, 0.93, 0.95);
+    circle(-9.81, 34.86, 0.96, 0.91, 0.93, 0.95);
+    circle(9.71, 35.99, 1.03, 0.91, 0.93, 0.95);
+    circle(10.74, 37.24, 0.91, 0.91, 0.93, 0.95);
+    circle(12.34, 37.52, 0.92, 0.91, 0.93, 0.95);
+    circle(13.37, 36.25, 1.08, 0.91, 0.93, 0.95);
+    circle(11.59, 35.97, 0.95, 0.91, 0.93, 0.95);
+    circle(25.2, 41.47, 1.17, 0.91, 0.93, 0.95);
+    circle(26.95, 40.96, 0.96, 0.91, 0.93, 0.95);
+    circle(24.95, 39.43, 1.27, 0.91, 0.93, 0.95);
+    circle(26.83, 39.4, 1.16, 0.91, 0.93, 0.95);
+    circle(28.03, 40.41, 0.96, 0.91, 0.93, 0.95);
+    circle(23.48, 40.69, 1.36, 0.91, 0.93, 0.95);
+}
+
 /* Buildings */
 void drawBuildings()
 {
-
-    /* left building */
     glColor3f(0.6, 0.55, 0.5);
     glBegin(GL_POLYGON);
         glVertex2f(-5.0, 1.4);
@@ -72,8 +91,6 @@ void drawBuildings()
         glVertex2f(2.0, 27.0);
         glVertex2f(2.0, 1.4);
     glEnd();
-
-    /* middle building */
     glColor3f(0.52, 0.68, 0.74);
     glBegin(GL_POLYGON);
         glVertex2f(6.5, 1.4);
@@ -124,8 +141,6 @@ void drawBuildings()
         glVertex2f(14.0, 24.0);
         glVertex2f(14.0, 1.4);
     glEnd();
-
-    /* right building */
     glColor3f(0.58, 0.5, 0.46);
     glBegin(GL_POLYGON);
         glVertex2f(16.0, 1.4);
@@ -176,8 +191,6 @@ void drawBuildings()
         glVertex2f(28.0, 22.0);
         glVertex2f(24.0, 22.0);
     glEnd();
-
-    /* windows */
     rect(-1.5, 5.5, -0.5, 6.5, 0.42, 0.52, 0.62);
     rect(-1.5, 9.5, -0.5, 10.5, 0.42, 0.52, 0.62);
     rect(-1.5, 11.5, -0.5, 12.5, 0.42, 0.52, 0.62);
@@ -199,10 +212,95 @@ void drawBuildings()
     rect(0.5, 25.5, 1.5, 26.5, 0.42, 0.52, 0.62);
 }
 
+/* Two new buildings (left and right) */
+void drawNewBuildings()
+{
+    glColor3f(0.55, 0.58, 0.52);
+    glBegin(GL_POLYGON);
+        glVertex2f(-11.0, 1.4);
+        glVertex2f(-15.0, 1.4);
+        glVertex2f(-15.0, 26.0);
+        glVertex2f(-14.31, 25.88);
+        glVertex2f(-13.61, 25.9);
+        glVertex2f(-12.93, 26.07);
+        glVertex2f(-12.3, 26.39);
+        glVertex2f(-11.75, 26.83);
+        glVertex2f(-11.31, 27.37);
+        glVertex2f(-11.0, 28.0);
+    glEnd();
+    glColor3f(0.1, 0.1, 0.1);   /* border */
+    glBegin(GL_LINE_LOOP);
+        glVertex2f(-11.0, 1.4);
+        glVertex2f(-15.0, 1.4);
+        glVertex2f(-15.0, 26.0);
+        glVertex2f(-14.31, 25.88);
+        glVertex2f(-13.61, 25.9);
+        glVertex2f(-12.93, 26.07);
+        glVertex2f(-12.3, 26.39);
+        glVertex2f(-11.75, 26.83);
+        glVertex2f(-11.31, 27.37);
+        glVertex2f(-11.0, 28.0);
+    glEnd();
+    glColor3f(0.5, 0.52, 0.58);
+    glBegin(GL_POLYGON);
+        glVertex2f(-11.0, 1.4);
+        glVertex2f(-11.0, 28.0);
+        glVertex2f(-10.77, 27.17);
+        glVertex2f(-10.4, 26.4);
+        glVertex2f(-9.91, 25.7);
+        glVertex2f(-9.3, 25.09);
+        glVertex2f(-8.6, 24.6);
+        glVertex2f(-7.83, 24.23);
+        glVertex2f(-7.0, 24.0);
+        glVertex2f(-7.0, 1.4);
+    glEnd();
+    glColor3f(0.1, 0.1, 0.1);   /* border */
+    glBegin(GL_LINE_LOOP);
+        glVertex2f(-11.0, 1.4);
+        glVertex2f(-11.0, 28.0);
+        glVertex2f(-10.77, 27.17);
+        glVertex2f(-10.4, 26.4);
+        glVertex2f(-9.91, 25.7);
+        glVertex2f(-9.3, 25.09);
+        glVertex2f(-8.6, 24.6);
+        glVertex2f(-7.83, 24.23);
+        glVertex2f(-7.0, 24.0);
+        glVertex2f(-7.0, 1.4);
+    glEnd();
+    glColor3f(0.56, 0.54, 0.6);
+    glBegin(GL_POLYGON);
+        glVertex2f(40.0, 1.4);
+        glVertex2f(40.0, 26.0);
+        glVertex2f(32.0, 22.0);
+        glVertex2f(34.0, 1.4);
+    glEnd();
+    glColor3f(0.1, 0.1, 0.1);   /* border */
+    glBegin(GL_LINE_LOOP);
+        glVertex2f(40.0, 1.4);
+        glVertex2f(40.0, 26.0);
+        glVertex2f(32.0, 22.0);
+        glVertex2f(34.0, 1.4);
+    glEnd();
+    glColor3f(0.62, 0.58, 0.5);
+    glBegin(GL_POLYGON);
+        glVertex2f(31.0, 1.4);
+        glVertex2f(31.0, 20.0);
+        glVertex2f(38.0, 18.0);
+        glVertex2f(34.0, 1.4);
+    glEnd();
+    glColor3f(0.1, 0.1, 0.1);   /* border */
+    glBegin(GL_LINE_LOOP);
+        glVertex2f(31.0, 1.4);
+        glVertex2f(31.0, 20.0);
+        glVertex2f(38.0, 18.0);
+        glVertex2f(34.0, 1.4);
+    glEnd();
+}
+
 /* Billboard */
 void drawBillboard()
 {
-    glColor3f(0.3, 0.3, 0.3);
+    glColor3f(0.0, 0.0, 0.0);
     glBegin(GL_POLYGON);
         glVertex2f(18.8, 28.0);
         glVertex2f(19.2, 28.0);
@@ -216,7 +314,7 @@ void drawBillboard()
         glVertex2f(19.2, 30.2);
         glVertex2f(18.8, 30.2);
     glEnd();
-    glColor3f(0.3, 0.3, 0.3);
+    glColor3f(0.0, 0.0, 0.0);
     glBegin(GL_POLYGON);
         glVertex2f(18.8, 30.2);
         glVertex2f(19.2, 30.2);
@@ -234,7 +332,7 @@ void drawBillboard()
         glVertex2f(18.4, 30.6);
         glVertex2f(18.4, 30.4);
     glEnd();
-    glColor3f(0.3, 0.3, 0.3);
+    glColor3f(0.0, 0.0, 0.0);
     glBegin(GL_POLYGON);
         glVertex2f(24.8, 28.0);
         glVertex2f(25.2, 28.0);
@@ -248,7 +346,7 @@ void drawBillboard()
         glVertex2f(25.2, 30.2);
         glVertex2f(24.8, 30.2);
     glEnd();
-    glColor3f(0.3, 0.3, 0.3);
+    glColor3f(0.0, 0.0, 0.0);
     glBegin(GL_POLYGON);
         glVertex2f(24.8, 30.2);
         glVertex2f(25.2, 30.2);
@@ -266,7 +364,7 @@ void drawBillboard()
         glVertex2f(24.4, 30.6);
         glVertex2f(24.4, 30.4);
     glEnd();
-    glColor3f(0.3, 0.3, 0.3);
+    glColor3f(0.0, 0.0, 0.0);
     glBegin(GL_POLYGON);
         glVertex2f(17.0, 30.6);
         glVertex2f(27.0, 30.6);
@@ -463,6 +561,39 @@ void drawCar()
     glEnd();
 }
 
+/* Walls */
+void drawWalls()
+{
+    glColor3f(0.62, 0.6, 0.56);
+    glBegin(GL_POLYGON);
+        glVertex2f(-15.0, 1.4);
+        glVertex2f(-15.0, 5.0);
+        glVertex2f(8.0, 5.0);
+        glVertex2f(8.0, 1.4);
+    glEnd();
+    glColor3f(0.1, 0.1, 0.1);   /* border */
+    glBegin(GL_LINE_LOOP);
+        glVertex2f(-15.0, 1.4);
+        glVertex2f(-15.0, 5.0);
+        glVertex2f(8.0, 5.0);
+        glVertex2f(8.0, 1.4);
+    glEnd();
+    glColor3f(0.62, 0.6, 0.56);
+    glBegin(GL_POLYGON);
+        glVertex2f(40.0, 1.4);
+        glVertex2f(40.0, 5.0);
+        glVertex2f(17.0, 5.0);
+        glVertex2f(17.0, 1.4);
+    glEnd();
+    glColor3f(0.1, 0.1, 0.1);   /* border */
+    glBegin(GL_LINE_LOOP);
+        glVertex2f(40.0, 1.4);
+        glVertex2f(40.0, 5.0);
+        glVertex2f(17.0, 5.0);
+        glVertex2f(17.0, 1.4);
+    glEnd();
+}
+
 /* Ground */
 void drawGround()
 {
@@ -570,6 +701,20 @@ void drawBridge()
         glVertex2f(24.5, 12.5);
         glVertex2f(24.0, 12.0);
         glVertex2f(23.0, 12.0);
+    glEnd();
+    glColor3f(0.55, 0.55, 0.55);
+    glBegin(GL_POLYGON);
+        glVertex2f(-5.0, 13.5);
+        glVertex2f(29.5, 13.5);
+        glVertex2f(29.5, 14.0);
+        glVertex2f(-5.0, 14.0);
+    glEnd();
+    glColor3f(0.1, 0.1, 0.1);   /* border */
+    glBegin(GL_LINE_LOOP);
+        glVertex2f(-5.0, 13.5);
+        glVertex2f(29.5, 13.5);
+        glVertex2f(29.5, 14.0);
+        glVertex2f(-5.0, 14.0);
     glEnd();
     glColor3f(0.55, 0.55, 0.55);
     glBegin(GL_POLYGON);
@@ -1914,10 +2059,13 @@ void drawLamps()
 void display()
 {
     glClear(GL_COLOR_BUFFER_BIT);
-    
+
+    drawSky();
     drawBuildings();
+    drawNewBuildings();
     drawBillboard();
     drawCar();
+    drawWalls();
     drawGround();
     drawBridge();
     drawTrain();
@@ -1931,16 +2079,15 @@ void display()
 
 void init()
 {
-    glClearColor(0.78, 0.84, 0.88, 1.0);     
-    gluOrtho2D(-15, 40, 0, 35);           
-    
+    glClearColor(0.78, 0.84, 0.88, 1.0);
+    gluOrtho2D(-15, 40, 0, 43);
 }
 
 int main(int argc, char** argv)
 {
     glutInit(&argc, argv);
     glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);
-    glutInitWindowSize(1140, 730);
+    glutInitWindowSize(1000, 780);
     glutInitWindowPosition(50, 30);
     glutCreateWindow("Shop, Metro and Buildings");
     init();
